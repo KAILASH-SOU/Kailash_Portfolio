@@ -29,6 +29,8 @@ export const metadata: Metadata = {
     "OpenVINO",
     "Debian",
     "VNIT Nagpur",
+    "NIT Nagpur",
+    "Institute of National Importance",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -62,7 +64,10 @@ const jsonLd = {
   jobTitle: "Software Engineer",
   email: `mailto:${profile.email}`,
   url: profile.siteUrl,
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Visvesvaraya National Institute of Technology, Nagpur" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Visvesvaraya National Institute of Technology, Nagpur (NIT Nagpur) — Institute of National Importance",
+  },
   sameAs: Object.values(socials),
 };
 

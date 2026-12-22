@@ -16,10 +16,15 @@ export function Education() {
                 <GraduationCap className="size-5 text-accent" aria-hidden />
               </span>
               <div>
-                <h3 className="text-[17px] font-semibold tracking-tight text-fg">
-                  {education.school}
-                  <span className="ml-2 text-sm font-normal text-subtle">{education.schoolFull}</span>
-                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-[17px] font-semibold tracking-tight text-fg">
+                    {education.school}
+                  </h3>
+                  <span className="inline-flex items-center rounded-md border border-accent/25 bg-accent/[0.07] px-2 py-0.5 font-mono text-[10.5px] text-accent">
+                    {education.status}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-fg/80">{education.schoolFull}</p>
                 <p className="mt-1 text-[14.5px] text-muted">{education.degree}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Relevant coursework">
                   {education.coursework.map((c) => (

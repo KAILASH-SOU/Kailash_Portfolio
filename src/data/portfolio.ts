@@ -101,7 +101,7 @@ export const profile = {
   location: "Nagpur, India",
   headline: "Building Scalable Backends, Production AI & Low-Latency Systems.",
   subheadline:
-    "B.Tech (EEE) + CSE Minor (8.50 CGPA) at VNIT Nagpur. I engineer full-stack & event-driven backends, multi-tenant GraphRAG/agentic workflows, and sub-microsecond C++20 kernels.",
+    "B.Tech (EEE) + CSE Minor (8.50 CGPA) at VNIT Nagpur (NIT Nagpur — Institute of National Importance). I engineer full-stack & event-driven backends, multi-tenant GraphRAG/agentic workflows, and sub-microsecond C++20 kernels.",
   seoDescription:
     "Kailash — Software engineer equally strong in backend engineering (Node.js, FastAPI, PostgreSQL, AWS), production AI (GraphRAG, multi-agent systems), and low-latency C++20 systems (lock-free queues, graph compilers, LSM storage). Codeforces Specialist with 1,000+ DSA problems solved.",
 } as const;
@@ -133,8 +133,8 @@ export const heroMetrics = [
   {
     value: "Top 3",
     suffix: "CSE Minor",
-    label: "8.50 Minor CGPA · VNIT Nagpur",
-    detail: "Top 5 in B.Tech 2027 batch DSA evaluation",
+    label: "VNIT Nagpur (NIT Nagpur)",
+    detail: "8.50 Minor CGPA · Institute of National Importance · Top 5 DSA",
   },
   {
     value: "Rank 361",
@@ -591,7 +591,7 @@ export const leadership: LeadershipEntry[] = [
     summary: "Mentored juniors in competitive programming, data structures, and algorithmic problem-solving.",
   },
   {
-    organization: "EEE Dept., VNIT Nagpur",
+    organization: "EEE Dept., VNIT Nagpur (NIT Nagpur)",
     role: "Batch Representative",
     period: "Jan 2024 – Apr 2024",
     summary: "Coordinated faculty–student communication, curriculum feedback, and academic issues for the batch.",
@@ -642,7 +642,7 @@ export const contestRankings = [
 export const achievements = [
   {
     result: "Top 5 & Top 3",
-    title: "Academic Excellence · VNIT Nagpur",
+    title: "Academic Excellence · VNIT Nagpur (NIT Nagpur)",
     detail: "Top 5 in B.Tech 2027 batch DSA evaluation · Top 3 rank in CSE Minor (8.50 CGPA)",
   },
   {
@@ -658,7 +658,7 @@ export const achievements = [
   {
     result: "1st Place",
     title: "AXIS VNIT — “Who is the Boss”",
-    detail: "Winner of mathematical aptitude challenge by AXIS Club, VNIT Nagpur",
+    detail: "Winner of mathematical aptitude challenge by AXIS Club, VNIT Nagpur (NIT Nagpur)",
   },
 ] as const;
 
@@ -723,8 +723,9 @@ export const techMatrix = [
 /* ───────────────────────────── Education ───────────────────────────── */
 
 export const education = {
-  school: "VNIT Nagpur",
+  school: "VNIT Nagpur (NIT Nagpur)",
   schoolFull: "Visvesvaraya National Institute of Technology, Nagpur",
+  status: "Institute of National Importance",
   degree: "B.Tech in Electrical & Electronics Engineering + Minor in Computer Science & Engineering",
   period: "2023 – 2027",
   minorCgpa: "8.50",
