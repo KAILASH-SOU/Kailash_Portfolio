@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — the only colours / fonts the UI may use.
+   Usage: bg-bg, bg-surface, border-line, text-fg, text-muted,
+          text-accent, text-live, font-mono …
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-bg: #09090b;
+  --color-surface: #111114;
+  --color-surface-2: #17171b;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: #27272a;
+  --color-fg: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-subtle: #8a8a93;
+  --color-accent: #38bdf8;
+  --color-live: #10b981;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-card: 0.875rem;
+  --shadow-pop: 0 24px 64px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(56 189 248 / 0.25);
+    color: #fafafa;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Hairline card surface */
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface transition-colors duration-200;
+  }
+  .card-hover {
+    @apply hover:border-line-strong hover:bg-surface-2;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] leading-5 text-muted;
+  }
+
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line-strong bg-surface-2 px-1 font-mono text-[10px] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none;
+  }
+  /* Compose as: className="btn btn-primary" */
+  .btn-primary {
+    @apply bg-fg text-bg hover:bg-white/85;
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-surface text-fg hover:border-zinc-600 hover:bg-surface-2;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-white/[0.04] hover:text-fg;
+  }
+
+  .section-index {
+    @apply font-mono text-xs tracking-[0.18em] text-accent uppercase;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+  .spotlight {
+    background: radial-gradient(
+      600px circle at 50% -10%,
+      rgb(56 189 248 / 0.13),
+      transparent 60%
+    );
+  }
+}
