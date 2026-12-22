@@ -81,7 +81,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col-reverse gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-subtle">
-            © {new Date().getFullYear()} {profile.name} · Built with Next.js & Tailwind
+            © {new Date().getFullYear()} {profile.name}
           </p>
           <div className="flex items-center gap-1">
             <a href={socials.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost h-8 px-2.5 text-xs">
