@@ -3,32 +3,40 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Maximize2 } from "lucide-react";
 import { useState } from "react";
-import { projects } from "@/data/portfolio";
+import { projects, type Track } from "@/data/portfolio";
 import { ArchitectureFlow } from "./ArchitectureFlow";
 import { usePortfolio } from "./PortfolioProvider";
-import { MetricPill } from "./ProjectCard";
+import { CategoryBadge, MetricPill } from "./ProjectCard";
 import { SectionHeader } from "./SectionHeader";
 
-/** Section 02 — browse every system design without leaving the page. */
+const DOT_COLOR: Record<Track, string> = {
+  backend: "bg-live",
+  ai: "bg-accent",
+  systems: "bg-fg",
+};
+
+/** Section 03 — interactive blueprint viewer across Backend, AI & C++ Systems. */
 export function ArchitectureShowcase() {
   const { openProject } = usePortfolio();
   const visible = projects.filter((p) => p.visible);
-  const [activeId, setActiveId] = useState(visible[0]?.id);
+  // Default to a systems blueprint so reviewers immediately see C++ architecture depth here.
+  const initial = visible.find((p) => p.track === "systems") ?? visible[0];
+  const [activeId, setActiveId] = useState(initial?.id);
   const active = visible.find((p) => p.id === activeId) ?? visible[0];
 
   if (!active) return null;
 
   return (
-    <section id="architecture" className="border-y border-line bg-surface/40">
+    <section id="architecture" className="border-t border-line">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
         <SectionHeader
-          index="02"
+          index="03"
           label="Architecture"
-          title="How the systems are wired"
-          description="Data flow and the decisions that shaped it — the same questions you'd ask in a design review."
+          title="Systems & backend blueprints"
+          description="Data flow and the trade-offs behind each build — from lock-free C++ kernels and graph compilers to event-driven cloud backends."
         />
 
-        <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[270px_1fr]">
           {/* Selector */}
           <div
             role="tablist"
@@ -55,7 +63,7 @@ export function ArchitectureShowcase() {
                   <span
                     aria-hidden
                     className={`size-1.5 shrink-0 rounded-full ${
-                      selected ? (p.track === "ai" ? "bg-accent" : "bg-fg") : "bg-line-strong"
+                      selected ? DOT_COLOR[p.track] : "bg-line-strong"
                     }`}
                   />
                   <span className="whitespace-nowrap lg:truncate lg:whitespace-normal">{p.title}</span>
@@ -76,8 +84,11 @@ export function ArchitectureShowcase() {
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <h3 className="text-lg font-semibold tracking-tight text-fg">{active.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{active.design.problem}</p>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="text-lg font-semibold tracking-tight text-fg">{active.title}</h3>
+                      <CategoryBadge track={active.track} />
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{active.design.problem}</p>
                   </div>
                   <button
                     type="button"

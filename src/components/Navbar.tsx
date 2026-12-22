@@ -18,8 +18,8 @@ export function Navbar() {
           <span className="font-mono text-sm font-medium tracking-tight text-fg">
             {profile.handle}
           </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-live/20 bg-live/[0.06] px-2 py-0.5 sm:inline-flex">
-            <span className="relative flex size-1.5">
+          <span className="hidden items-center gap-1.5 rounded-full border border-live/20 bg-live/[0.06] px-2 py-0.5 whitespace-nowrap sm:inline-flex md:hidden xl:inline-flex">
+            <span className="relative flex size-1.5 shrink-0">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-1.5 rounded-full bg-live" />
             </span>
@@ -33,7 +33,7 @@ export function Navbar() {
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
-                className="rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-fg"
+                className="rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-muted transition-colors hover:bg-white/[0.04] hover:text-fg lg:px-3"
               >
                 {l.label}
               </a>

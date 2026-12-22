@@ -1,14 +1,19 @@
-import { Binary, Brain, Code2, Database } from "lucide-react";
+import { Binary, Brain, Code2, Server } from "lucide-react";
 import { techMatrix } from "@/data/portfolio";
 import { SectionHeader } from "./SectionHeader";
 
-const ICONS = [Code2, Binary, Brain, Database];
+const ICONS = [Code2, Server, Brain, Binary];
 
 export function TechMatrix() {
   return (
-    <section id="skills" className="border-y border-line bg-surface/40">
+    <section id="skills" className="border-t border-line">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
-        <SectionHeader index="04" label="Skills" title="Technical stack" description="Grouped by where it's used in production-style builds." />
+        <SectionHeader
+          index="05"
+          label="Skills"
+          title="Technical stack"
+          description="Balanced across full-stack & cloud backends, generative AI infrastructure, and low-level C++ systems."
+        />
 
         <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {techMatrix.map((col, i) => {

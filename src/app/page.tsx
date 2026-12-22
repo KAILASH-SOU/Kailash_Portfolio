@@ -1,6 +1,7 @@
 import { ArchitectureModal } from "@/components/ArchitectureModal";
 import { ArchitectureShowcase } from "@/components/ArchitectureShowcase";
 import { CommandPalette } from "@/components/CommandPalette";
+import { ExperienceSection } from "@/components/ExperienceSection";
 import { Education, Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
@@ -16,6 +17,7 @@ export default function Home() {
       <main>
         <Hero />
         <ProjectGrid />
+        <ExperienceSection />
         <ArchitectureShowcase />
         <ProofSection />
         <TechMatrix />

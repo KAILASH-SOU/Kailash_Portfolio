@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
+          padding: "60px 72px",
           background:
             "radial-gradient(900px circle at 50% -20%, rgba(56,189,248,0.22), transparent 60%), #09090B",
           color: "#FAFAFA",
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               gap: 10,
-              fontSize: 22,
+              fontSize: 20,
               color: "#10B981",
               border: "1px solid rgba(16,185,129,0.35)",
               borderRadius: 999,
@@ -44,9 +44,11 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#38BDF8" }}>{profile.name}</div>
-          <div style={{ display: "flex", fontSize: 66, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#38BDF8" }}>
+            {profile.name} · Backend · AI · Systems
+          </div>
+          <div style={{ display: "flex", fontSize: 60, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2 }}>
             {profile.headline}
           </div>
         </div>
@@ -66,7 +68,7 @@ export default function OpenGraphImage() {
               }}
             >
               <div style={{ display: "flex", fontSize: 32, fontWeight: 700 }}>{m.value}</div>
-              <div style={{ display: "flex", fontSize: 20, color: "#A1A1AA", marginTop: 6 }}>{m.label}</div>
+              <div style={{ display: "flex", fontSize: 19, color: "#A1A1AA", marginTop: 6 }}>{m.label}</div>
             </div>
           ))}
         </div>

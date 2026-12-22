@@ -4,7 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { profile, socials } from "@/data/portfolio";
 import "./globals.css";
 
-const title = `${profile.name} — Systems, Backend & AI Engineer`;
+const title = `${profile.name} — Software Engineer (Backend, AI & Systems)`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -14,18 +14,20 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: socials.github }],
   creator: profile.name,
   keywords: [
-    "Kailash Choudhari",
+    "Kailash",
     "Software Development Engineer",
-    "SDE",
-    "C++20",
-    "Low-latency systems",
-    "Lock-free",
-    "LSM tree",
+    "Backend Engineer",
+    "AI Engineer",
+    "Systems Engineer",
+    "Node.js",
+    "FastAPI",
+    "PostgreSQL",
+    "AWS Lambda",
     "GraphRAG",
     "Agentic AI",
-    "FastAPI",
-    "Backend engineer",
-    "AI engineer",
+    "C++20",
+    "OpenVINO",
+    "Debian",
     "VNIT Nagpur",
   ],
   alternates: { canonical: "/" },

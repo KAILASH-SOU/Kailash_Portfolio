@@ -2,19 +2,32 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Network } from "lucide-react";
-import type { Project } from "@/data/portfolio";
+import type { Project, Track } from "@/data/portfolio";
 import { GithubIcon } from "./icons";
 import { usePortfolio } from "./PortfolioProvider";
 
-export function CategoryBadge({ track }: { track: Project["track"] }) {
-  const ai = track === "ai";
+const TRACK_META: Record<Track, { label: string; style: string }> = {
+  backend: {
+    label: "Software / Backend",
+    style: "border-live/25 bg-live/[0.07] text-live",
+  },
+  ai: {
+    label: "AI / Backend",
+    style: "border-accent/25 bg-accent/[0.07] text-accent",
+  },
+  systems: {
+    label: "C++ Systems",
+    style: "border-line-strong bg-white/[0.04] text-fg/85",
+  },
+};
+
+export function CategoryBadge({ track }: { track: Track }) {
+  const { label, style } = TRACK_META[track];
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] leading-4 tracking-wide ${
-        ai ? "border-accent/25 bg-accent/[0.07] text-accent" : "border-line-strong bg-white/[0.03] text-fg/80"
-      }`}
+      className={`inline-flex shrink-0 items-center rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] leading-4 tracking-wide ${style}`}
     >
-      {ai ? "AI / Backend" : "Systems"}
+      {label}
     </span>
   );
 }

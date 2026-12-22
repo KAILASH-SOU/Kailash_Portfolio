@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { moreBuilds, projects, socials, type ProjectFilter } from "@/data/portfolio";
 import { GithubIcon } from "./icons";
@@ -11,8 +11,9 @@ import { SectionHeader } from "./SectionHeader";
 
 const FILTERS: { id: ProjectFilter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "ai", label: "AI & Agentic Systems" },
-  { id: "systems", label: "C++ & Low-Level Systems" },
+  { id: "backend", label: "Software & Backend" },
+  { id: "ai", label: "AI & Agentic" },
+  { id: "systems", label: "C++ Systems" },
 ];
 
 export function ProjectGrid() {
@@ -29,7 +30,7 @@ export function ProjectGrid() {
         index="01"
         label="Projects"
         title="Featured engineering work"
-        description="Each build lists the problem, the number that matters, and the design trade-offs behind it."
+        description="Full-stack & distributed backend builds first, followed by production AI platforms and low-level C++ systems — every card opens its architecture."
       >
         {/* Recruiter role filter */}
         <div
@@ -105,31 +106,43 @@ export function ProjectGrid() {
             >
               <ul className="divide-y divide-line border-t border-line">
                 {moreBuilds.map((b) => (
-                  <li key={b.title}>
-                    <a
-                      href={b.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-surface-2 sm:flex-row sm:items-center sm:gap-6 sm:px-6"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <p className="flex items-center gap-2 text-sm font-medium text-fg">
+                  <li
+                    key={b.title}
+                    className="flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-surface-2 sm:flex-row sm:items-center sm:gap-6 sm:px-6"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <a
+                          href={b.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-accent"
+                        >
                           {b.title}
-                          <GithubIcon className="size-3.5 text-subtle transition-colors group-hover:text-fg" />
-                        </p>
-                        <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{b.description}</p>
-                      </div>
-                      <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:max-w-[45%] sm:justify-end">
-                        {b.metric && (
-                          <span className="font-mono text-[11.5px] text-live">{b.metric}</span>
+                          <GithubIcon className="size-3.5 text-subtle transition-colors group-hover:text-accent" />
+                        </a>
+                        {b.demo && (
+                          <a
+                            href={b.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-0.5 font-mono text-[11px] text-accent hover:underline"
+                          >
+                            Demo
+                            <ArrowUpRight className="size-3" aria-hidden />
+                          </a>
                         )}
-                        {b.stack.map((s) => (
-                          <span key={s} className="pill">
-                            {s}
-                          </span>
-                        ))}
                       </div>
-                    </a>
+                      <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{b.description}</p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:max-w-[45%] sm:justify-end">
+                      {b.metric && <span className="font-mono text-[11.5px] text-live">{b.metric}</span>}
+                      {b.stack.map((s) => (
+                        <span key={s} className="pill">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
                   </li>
                 ))}
                 <li>

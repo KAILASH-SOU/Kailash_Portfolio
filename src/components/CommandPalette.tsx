@@ -12,11 +12,12 @@ import {
   Layers,
   Mail,
   Search,
+  Server,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { navLinks, profile, projects, socials, type ProjectFilter } from "@/data/portfolio";
+import { navLinks, profile, projects, socials, type ProjectFilter, type Track } from "@/data/portfolio";
 import { CodeforcesIcon, GithubIcon, LinkedinIcon } from "./icons";
 import { usePortfolio } from "./PortfolioProvider";
 
@@ -31,6 +32,12 @@ interface PaletteItem {
   keywords?: string;
   run: () => void;
 }
+
+const TRACK_HINT: Record<Track, string> = {
+  backend: "Software / Backend",
+  ai: "AI / Backend",
+  systems: "C++ Systems",
+};
 
 const scrollTo = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -80,7 +87,6 @@ function CommandPaletteDialog({
   const execute = (item: PaletteItem | undefined) => {
     if (!item) return;
     onClose();
-    // Let the dialog close before scrolling / opening drawers.
     setTimeout(item.run, 60);
   };
 
@@ -98,7 +104,7 @@ function CommandPaletteDialog({
       e.preventDefault();
       onClose();
     } else if (e.key === "Tab") {
-      e.preventDefault(); // keep focus inside the dialog
+      e.preventDefault();
     }
   };
 
@@ -197,7 +203,6 @@ function CommandPaletteDialog({
 export function CommandPalette() {
   const { paletteOpen, setPaletteOpen, setFilter, openProject, copyEmail } = usePortfolio();
 
-  // Global shortcut: ⌘K / Ctrl+K.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -223,19 +228,28 @@ export function CommandPalette() {
         label: l.label,
         hint: `#${l.id}`,
         icon: Hash,
+        keywords: l.id === "experience" ? "open source openvino debian acm" : undefined,
         run: () => scrollTo(l.id),
       })),
       { id: "nav-edu", group: "Navigate", label: "Education", hint: "#education", icon: Hash, run: () => scrollTo("education") },
       { id: "f-all", group: "Filter Projects", label: "All projects", icon: Layers, run: filterTo("all") },
-      { id: "f-ai", group: "Filter Projects", label: "AI & Agentic Systems", icon: Bot, keywords: "rag llm agent python", run: filterTo("ai") },
-      { id: "f-sys", group: "Filter Projects", label: "C++ & Low-Level Systems", icon: Binary, keywords: "cpp c++ lock-free latency", run: filterTo("systems") },
+      {
+        id: "f-backend",
+        group: "Filter Projects",
+        label: "Software & Backend",
+        icon: Server,
+        keywords: "secret santa railguard node express react aws postgres",
+        run: filterTo("backend"),
+      },
+      { id: "f-ai", group: "Filter Projects", label: "AI & Agentic", icon: Bot, keywords: "graphrag llm agent python", run: filterTo("ai") },
+      { id: "f-sys", group: "Filter Projects", label: "C++ Systems", icon: Binary, keywords: "cpp c++ lock-free latency compiler lsm", run: filterTo("systems") },
       ...projects
         .filter((p) => p.visible)
         .map<PaletteItem>((p) => ({
           id: `p-${p.id}`,
           group: "System Design",
           label: p.title,
-          hint: p.track === "ai" ? "AI / Backend" : "Systems",
+          hint: TRACK_HINT[p.track],
           icon: ArrowRight,
           keywords: p.stack.join(" "),
           run: () => openProject(p.id),
@@ -246,7 +260,7 @@ export function CommandPalette() {
       { id: "s-gh", group: "Profiles", label: "GitHub", hint: "KAILASH-SOU", icon: GithubIcon, run: () => openExternal(socials.github) },
       { id: "s-li", group: "Profiles", label: "LinkedIn", icon: LinkedinIcon, run: () => openExternal(socials.linkedin) },
       { id: "s-lc", group: "Profiles", label: "LeetCode", hint: "Kailash_Choudhari", icon: Trophy, run: () => openExternal(socials.leetcode) },
-      { id: "s-cf", group: "Profiles", label: "Codeforces", hint: "Specialist", icon: CodeforcesIcon, run: () => openExternal(socials.codeforces) },
+      { id: "s-cf", group: "Profiles", label: "Codeforces", hint: "Specialist · 1453", icon: CodeforcesIcon, run: () => openExternal(socials.codeforces) },
       { id: "s-cc", group: "Profiles", label: "CodeChef", hint: "kailash_03", icon: Trophy, run: () => openExternal(socials.codechef) },
     ];
   }, [setFilter, openProject, copyEmail]);

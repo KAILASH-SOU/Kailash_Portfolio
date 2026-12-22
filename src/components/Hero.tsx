@@ -13,12 +13,13 @@ export function Hero() {
         <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-[11px] text-muted">
           <span className="text-accent">{profile.name}</span>
           <span className="text-line-strong">/</span>
-          SDE · Systems · AI Engineer
+          Backend · AI · Systems Engineer
         </p>
 
         <h1 className="mt-6 max-w-4xl text-[2.1rem] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-fg sm:text-5xl md:text-6xl">
-          Building Low-Latency <span className="text-accent">C++ Systems</span> & Production{" "}
-          <span className="text-accent">Agentic AI</span>.
+          Building Scalable <span className="text-accent">Backends</span>, Production{" "}
+          <span className="text-accent">AI</span> & Low-Latency{" "}
+          <span className="text-accent">Systems</span>.
         </h1>
 
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-lg">

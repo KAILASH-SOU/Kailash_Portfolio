@@ -1,6 +1,6 @@
 # kailash.dev — Developer Portfolio
 
-High-signal developer portfolio for **Kailash Choudhari** targeting Software Development Engineer (SDE), Systems/Backend, and AI Engineer roles.
+High-signal developer portfolio for **Kailash** targeting Software Development Engineer (SDE), Backend, AI, and Systems roles.
 
 ## Stack
 
@@ -12,9 +12,7 @@ High-signal developer portfolio for **Kailash Choudhari** targeting Software Dev
 
 ## Quick Updates (< 30 seconds)
 
-- **All copy, projects, benchmarks, skills & links:** edit [`src/data/portfolio.ts`](src/data/portfolio.ts).
-  - Add a project by appending to `projects`.
-  - Toggle project visibility via `visible: true | false` (empty placeholder repos stay ready in the file with `visible: false` until code is pushed).
+- **All copy, projects, experience, achievements, skills & links:** edit [`src/data/portfolio.ts`](src/data/portfolio.ts).
 - **Resume PDF:** replace [`public/resume.pdf`](public/resume.pdf) with your latest PDF.
 
 ## Local Development
